@@ -2,7 +2,7 @@
   "name": "Movie Player",
   "short_name": "Movie Player",
   "description": "A private movie player for local files: switchable audio tracks, subtitles and chapters. Nothing leaves your computer.",
-  "id": "./",
+  "id": "/movie-player/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,7 +1,7 @@
 // Service worker: caches the app's own files (never media) so it works offline once installed.
 // A new version installs in the background and waits; the page asks the user before switching.
 
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.0.1';
 const CACHE = 'movie-player-' + VERSION;
 const ASSETS = [
   './',
@@ -71,7 +71,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || !url.href.startsWith(self.registration.scope)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (req.mode === 'navigate') {
